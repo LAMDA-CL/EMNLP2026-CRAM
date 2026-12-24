@@ -14,6 +14,7 @@ from typing import Iterable
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
+from config.benchmarks.evaluation import EVAL_TASK_MAP
 from config.backbone.registry import (
     apply_checkpoint_suffix_to_task,
     get_backbone_id,
@@ -567,29 +568,6 @@ def _build_train_command(
 
 # ===== Inference/Evaluation (ported from tools/eval_task.py) =====
 INFERENCE_METHOD_MAP = {"ScienceQA": "scienceqa"}
-EVAL_TASK_MAP = {
-    "ScienceQA": "scienceqa",
-    "TextVQA": "textvqa",
-    "ImageNet": "imagenet",
-    "GQA": "gqa",
-    "VizWiz": "vizwiz",
-    "Grounding": "grounding",
-    "VQAv2": "vqav2",
-    "OCRVQA": "ocrvqa",
-    "ImageNet-R": "imagenetr",
-    "ArxivQA": "arxivqa",
-    "IconQA": "iconqa",
-    "CLEVR": "clevr",
-    "Flickr30k": "flickr30k",
-    "Vizcap": "vizcap",
-    "ChartQA": "chartqa",
-    "DocVQA": "docvqa",
-    "InfographicVQA": "infographicvqa",
-    "PMCVQA": "pmcvqa",
-    "Roadside": "roadside",
-    "ChemVQA": "chemvqa",
-    "FloodNetVQA": "floodnetvqa",
-}
 
 
 def _format_args(template: list, **kwargs) -> list[str]:
