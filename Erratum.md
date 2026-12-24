@@ -20,4 +20,6 @@ The table below reports the corrected CRAM results on TriGap. **Only the ChemVQA
 
 Under the corrected evaluation, CRAM achieves **45.80% on ChemVQA**, ranking second among the compared methods, and retains the highest average accuracy on TriGap at **49.95%**. DISCO achieves the highest ChemVQA accuracy at **46.53%**. Please use the corrected values in this table when reporting or comparing these results.
 
+The [released predictions](results/llava/TriGap/cram/ChemVQA/last/merge.jsonl) are unchanged. Scoring them against the [test annotations](https://huggingface.co/datasets/JuntaoTang/TriGap/blob/49cb511c81bf51668e6a2e0ff18637bb99c3ce4d/ChemVQA/test.json) with the corrected matcher yields 1,374 correct answers out of 3,000. The [per-question comparisons](results/llava/TriGap/cram/ChemVQA/last/ans_gt.json) and the [TriGap summary](results/llava/TriGap/cram/summary.txt) reflect that score.
+
 We thank the community for identifying this behavior and helping clarify the evaluation protocol.
