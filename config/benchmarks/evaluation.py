@@ -1,0 +1,25 @@
+"""Dataset names shared by the inference and standalone scoring entry points."""
+
+EVAL_TASK_MAP = {
+    "ScienceQA": "scienceqa",
+    "TextVQA": "textvqa",
+    "ImageNet": "imagenet",
+    "GQA": "gqa",
+    "VizWiz": "vizwiz",
+    "Grounding": "grounding",
+    "VQAv2": "vqav2",
+    "OCRVQA": "ocrvqa",
+    "ImageNet-R": "imagenetr",
+    "ArxivQA": "arxivqa",
+    "IconQA": "iconqa",
+    "CLEVR": "clevr",
+    "Flickr30k": "flickr30k",
+    "Vizcap": "vizcap",
+    "ChartQA": "chartqa",
+    "DocVQA": "docvqa",
+    "InfographicVQA": "infographicvqa",
+    "PMCVQA": "pmcvqa",
+    "Roadside": "roadside",
+    "ChemVQA": "chemvqa",
+    "FloodNetVQA": "floodnetvqa",
+}

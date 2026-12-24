@@ -41,26 +41,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from config.benchmarks import BENCHMARKS  # noqa: E402
+from config.benchmarks.evaluation import EVAL_TASK_MAP  # noqa: E402
 from utils.sub_dataset import apply_use_sub_dataset_to_task  # noqa: E402
 
-
-# Keep in sync with run.py EVAL_TASK_MAP
-EVAL_TASK_MAP: Dict[str, str] = {
-    "ScienceQA": "scienceqa",
-    "TextVQA": "textvqa",
-    "ImageNet": "imagenet",
-    "GQA": "gqa",
-    "VizWiz": "vizwiz",
-    "Grounding": "grounding",
-    "VQAv2": "vqav2",
-    "OCRVQA": "ocrvqa",
-    "ImageNet-R": "imagenetr",
-    "ArxivQA": "arxivqa",
-    "IconQA": "iconqa",
-    "CLEVR": "clevr",
-    "Flickr30k": "flickr30k",
-    "Vizcap": "vizcap",
-}
 
 
 def _format_args(template: List[str], **kwargs: Any) -> List[str]:
