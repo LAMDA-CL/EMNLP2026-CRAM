@@ -11,7 +11,7 @@ Example::
 
     .../results/llava/UCIT/same/Flickr30k/last/merge.jsonl
 
-Parses benchmark (UCIT/CoIN → ucit/coin), dataset task name (``name`` in BENCHMARKS), then picks the
+Parses benchmark (e.g. TriGap → trigap), dataset task name (``name`` in BENCHMARKS), then picks the
 evaluator from ``EVAL_TASK_MAP``.
 
 Flickr30k / Vizcap (COCO captions): map ``question_id`` to ``image_id`` via ``images[].file_name`` stem,
@@ -59,19 +59,6 @@ def _format_args(template: List[str], **kwargs: Any) -> List[str]:
     return formatted
 
 
-def _benchmark_key_from_dir(folder: str) -> str:
-    f = folder.strip()
-    if f.lower() == "coin":
-        return "coin"
-    if f.lower() == "ucit":
-        return "ucit"
-    return f.lower()
-
-
-def _is_benchmark_dir_segment(name: str) -> bool:
-    return name.strip().lower() in ("ucit", "coin")
-
-
 def resolve_merge_path(arg: Path) -> Path:
     p = arg.expanduser().resolve()
     if p.is_dir():
@@ -108,30 +95,30 @@ def parse_result_layout(merge_path: Path) -> Tuple[str, str, str, Path]:
     if len(up) < 2:
         raise ValueError(
             "Cannot parse path: directory depth too shallow.\n"
-            "Expected: .../<BACKBONE>/<UCIT|CoIN>/<method>/<TaskName>/<stage>/merge.jsonl\n"
-            "  or: .../<BACKBONE>/<UCIT|CoIN>/<TaskName>/<stage>/merge.jsonl\n"
+            "Expected: .../<BACKBONE>/<Benchmark>/<method>/<TaskName>/<stage>/merge.jsonl\n"
+            "  or: .../<BACKBONE>/<Benchmark>/<TaskName>/<stage>/merge.jsonl\n"
             "Or pass --benchmark with --task-id / --task-name."
         )
 
     task_name: str
     bench_folder: str
 
-    if len(up) >= 3 and _is_benchmark_dir_segment(up[2]):
+    if len(up) >= 3 and up[2].lower() in BENCHMARKS:
         # …/Benchmark/<method>/<TaskName>/stage
         task_name = up[0]
         bench_folder = up[2]
-    elif _is_benchmark_dir_segment(up[1]):
+    elif up[1].lower() in BENCHMARKS:
         # …/Benchmark/<TaskName>/stage (legacy layout without method)
         task_name = up[0]
         bench_folder = up[1]
     else:
         raise ValueError(
-            "Cannot parse path: UCIT or CoIN segment not found above stage.\n"
+            "Cannot parse path: no registered benchmark found above stage.\n"
             f"  Segments above stage: {up!r}\n"
             "Fix the result layout or pass --benchmark / --task-id."
         )
 
-    benchmark = _benchmark_key_from_dir(bench_folder)
+    benchmark = bench_folder.lower()
     return benchmark, task_name, stage, result_dir
 
 
@@ -379,7 +366,7 @@ def main() -> int:
         default=None,
         help="Output dir for artifacts and Result.text (default: same as merge).",
     )
-    parser.add_argument("--benchmark", type=str, default=None, help="ucit / coin (override path parse)")
+    parser.add_argument("--benchmark", type=str, default=None, help=f"Override path detection: {', '.join(BENCHMARKS)}")
     parser.add_argument("--task-name", type=str, default=None, help="Task name, e.g. Flickr30k")
     parser.add_argument("--task-id", type=int, default=None, help="Task index 0..N-1 (same as run train)")
     parser.add_argument(
@@ -418,7 +405,7 @@ def main() -> int:
     else:
         raise SystemExit(
             "Provide either:\n"
-            "  (1) merge path under .../<BACKBONE>/<UCIT|CoIN>/<method>/<TaskName>/<stage>/merge.jsonl, or\n"
+            "  (1) merge path under .../<BACKBONE>/<Benchmark>/<method>/<TaskName>/<stage>/merge.jsonl, or\n"
             "  (2) explicit --benchmark and (--task-id or --task-name)."
         )
 
@@ -443,7 +430,7 @@ def main() -> int:
 
     if eval_task in ("flickr30k", "vizcap"):
         eval_caption_merge_subset(merge_path, ann, out_dir)
-    elif eval_task in ("imagenetr", "arxivqa", "iconqa", "clevr"):
+    elif benchmark != "trigap" and eval_task in ("imagenetr", "arxivqa", "iconqa", "clevr"):
         eval_ucit_deepseek_style_merge(merge_path, ann, out_dir)
     else:
         run_eval_unified_subprocess(task_resolved, merge_path, out_dir)
