@@ -74,6 +74,14 @@ python run.py infer 0 1 2 3 4 5 --method cram --benchmark ucit
 
 We release the full model outputs on every UCIT and TriGap task under [`results/llava/UCIT/cram/`](results/llava/UCIT/cram/) and [`results/llava/TriGap/cram/`](results/llava/TriGap/cram/).
 
+To re-score released predictions without loading the model, set the test annotation path
+for the task in `config/benchmarks/`, then pass the result directory. Use a separate
+output directory to leave the released result files untouched:
+
+```bash
+python scripts/eval_merge_jsonl.py results/llava/TriGap/cram/DocVQA/last --output-dir /tmp/cram-docvqa
+```
+
 ## Acknowledgement
 
 This implementation is built on [Prism](https://github.com/LAMDA-CL/Prism). We thank the Prism authors for the open-source MCIT infrastructure.
