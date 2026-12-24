@@ -9,6 +9,6 @@ IconQA           Acc        66.00%
 InfographicVQA   ANLS       39.17%
 ArxivQA          Acc        91.83%
 Roadside         Acc        12.83%
-ChemVQA          Acc        24.27%
+ChemVQA          Acc        45.80%
 FloodNetVQA      Acc        79.49%
 CLEVR            Acc        59.53%
